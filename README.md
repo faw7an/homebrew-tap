@@ -17,7 +17,8 @@ brew upgrade --cask kcdbar
 <!-- CASK_TABLE_START -->
 | Cask | Description | Platform | Install |
 |---|---|---|---|
-| [`kcdbar`](https://github.com/faw7an/kcdbar) | Native menu bar client for the kcd daemon | macOS (Apple Silicon, Intel) | `brew install --cask faw7an/kcdbar/kcdbar` |
+| [`kcdbar`](https://github.com/faw7an/kcdbar) | Native menu bar client for the kcd daemon | macOS (Apple Silicon, Intel) | `brew install --cask faw7an/tap/kcdbar` |
+| [`vitals`](https://github.com/faw7an/vitals) | Dock panel showing battery temperature, CPU, memory and storage history | macOS (Apple Silicon) | `brew install --cask faw7an/tap/vitals` |
 <!-- CASK_TABLE_END -->
 
 Each successful push to `main` in
