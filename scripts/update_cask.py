@@ -61,11 +61,11 @@ def update_cask(
 
     cask_path = root / "Casks" / f"{cask}.rb"
     source = cask_path.read_text()
-    version_lines = list(re.finditer(r'(?m)^[ \t]*version\s+["\'][^"\']+["\']\s*$', source))
+    version_lines = list(re.finditer(r'(?m)^[ \t]*version\s+["\'][^"\']+["\'][ \t]*$', source))
     if len(version_lines) != 1:
         raise ValueError("cask must contain exactly one version stanza")
     source = re.sub(
-        r'(?m)^[ \t]*version\s+["\'][^"\']+["\']\s*$',
+        r'(?m)^[ \t]*version\s+["\'][^"\']+["\'][ \t]*$',
         f'  version "{version}"', source, count=1,
     )
 
