@@ -1,10 +1,10 @@
 cask "vitals" do
-  version "1.0.7"
+  version "1.0.10"
 
   on_arm do
-    sha256 "f62204e866ed581619c4d9d193f081bcd795dd88a317a22c764af7e348fe67e1"
+    sha256 "f6d2946a6f0e8b6e9fe1c104fd2f2b05278cb392dd7dac41022634c0d92b7046"
 
-    url "https://github.com/faw7an/homebrew-tap/releases/download/brew-vitals-1.0.7/Vitals-macos-arm64.zip"
+    url "https://github.com/faw7an/homebrew-tap/releases/download/brew-vitals-1.0.10/Vitals-macos-arm64.zip"
   end
 
   name "Vitals"
