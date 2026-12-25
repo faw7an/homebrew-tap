@@ -1,10 +1,10 @@
 cask "island" do
-  version "0.1.7"
+  version "0.1.9"
 
   on_arm do
-    sha256 "2c81aadbe586a908c888f1162361aea07f5edc1ad2c35a30f26709fd0d0141e9"
+    sha256 "fd1d68b9f5765f61aba8e6a0cda08f239fd93a92a3a188e9a880183da66603b7"
 
-    url "https://github.com/faw7an/homebrew-tap/releases/download/brew-island-0.1.7/Island-macos-arm64.zip"
+    url "https://github.com/faw7an/homebrew-tap/releases/download/brew-island-0.1.9/Island-macos-arm64.zip"
   end
 
   name "Island"
@@ -21,6 +21,10 @@ cask "island" do
     run "/usr/bin/xattr",
         args: ["-dr", "com.apple.quarantine", "{{appdir}}/Island.app"],
         sudo: false
+    # Start it right away. Never fails the install, for example over SSH.
+    run "/usr/bin/open",
+        args:         ["-g", "{{appdir}}/Island.app"],
+        must_succeed: false
   end
 
   uninstall quit: "dev.faw7an.island"
@@ -31,9 +35,9 @@ cask "island" do
   ]
 
   caveats <<~EOS
-    Homebrew does not start Island. Open it with:
+    Island starts by itself after installing and upgrading. It has no Dock
+    icon or window: play a song and look at the notch. If you do not see it:
       open /Applications/Island.app
-    It has no Dock icon or window: play a song and look at the notch.
 
     THIS CASK BYPASSES GATEKEEPER for Island.app.
 
