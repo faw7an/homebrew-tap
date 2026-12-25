@@ -21,10 +21,6 @@ cask "island" do
     run "/usr/bin/xattr",
         args: ["-dr", "com.apple.quarantine", "{{appdir}}/Island.app"],
         sudo: false
-    # Start it right away. Never fails the install, for example over SSH.
-    run "/usr/bin/open",
-        args:         ["-g", "{{appdir}}/Island.app"],
-        must_succeed: false
   end
 
   uninstall quit: "dev.faw7an.island"
@@ -35,9 +31,9 @@ cask "island" do
   ]
 
   caveats <<~EOS
-    Island starts by itself after installing and upgrading. It has no Dock
-    icon or window: play a song and look at the notch. If you do not see it:
+    Homebrew does not let casks start apps. After installing or upgrading, run:
       open /Applications/Island.app
+    It has no Dock icon or window: play a song and look at the notch.
 
     THIS CASK BYPASSES GATEKEEPER for Island.app.
 
