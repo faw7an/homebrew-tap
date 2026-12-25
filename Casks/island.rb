@@ -1,10 +1,10 @@
 cask "island" do
-  version "0.1.11"
+  version "0.1.13"
 
   on_arm do
-    sha256 "dd984682a40dcf9d3674fde65b53a13dead2650fd65ad60c4608f386b92c0c78"
+    sha256 "4e43f858ed88500d0ebca77a4d678b234bafb81e53ab35f324bacf7d2859d740"
 
-    url "https://github.com/faw7an/homebrew-tap/releases/download/brew-island-0.1.11/Island-macos-arm64.zip"
+    url "https://github.com/faw7an/homebrew-tap/releases/download/brew-island-0.1.13/Island-macos-arm64.zip"
   end
 
   name "Island"
