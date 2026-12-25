@@ -17,6 +17,7 @@ brew upgrade --cask kcdbar
 <!-- CASK_TABLE_START -->
 | Cask | Description | Platform | Install |
 |---|---|---|---|
+| [`island`](https://github.com/faw7an/island) | Dynamic Island music player for the notch | macOS (Apple Silicon) | `brew install --cask faw7an/tap/island` |
 | [`kcdbar`](https://github.com/faw7an/kcdbar) | Native menu bar client for the kcd daemon | macOS (Apple Silicon, Intel) | `brew install --cask faw7an/tap/kcdbar` |
 | [`vitals`](https://github.com/faw7an/vitals) | Dock panel showing battery temperature, CPU, memory and storage history | macOS (Apple Silicon) | `brew install --cask faw7an/tap/vitals` |
 <!-- CASK_TABLE_END -->
@@ -27,13 +28,13 @@ for Apple Silicon and Intel and updates the checksum-pinned cask.
 
 ## Gatekeeper behavior
 
-KCDBar is not notarized. After each install or upgrade, the cask recursively
-removes the `com.apple.quarantine` attribute from `KCDBar.app` only. This
-removes the downloaded-app quarantine check for that app; it does not change
-Gatekeeper settings for other apps. Only install KCDBar if you trust this
-source.
+**These casks bypass Gatekeeper.** KCDBar, Vitals and Island are not notarized
+by Apple. After each install or upgrade, the cask recursively removes the
+`com.apple.quarantine` attribute from its own app only, so macOS skips the
+first-launch safety check for that app. It does not change Gatekeeper settings
+or other apps. Only install an app if you trust this source.
 
-To build from source instead of installing the cask:
+To build KCDBar from source instead of installing the cask:
 
 ```sh
 git clone https://github.com/faw7an/kcdbar.git
