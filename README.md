@@ -1,18 +1,21 @@
-# KCDBar Homebrew Tap
+# faw7an's Homebrew tap
 
-This tap can host multiple macOS casks. Cask release automation is reusable
-from any of your app repositories; it publishes architecture-specific release
-assets, calculates their SHA-256 values, updates the matching cask, and refreshes
-this catalogue.
+Small, native Mac apps, installed and updated with [Homebrew](https://brew.sh).
 
-Install or upgrade KCDBar with:
+<table>
+<tr>
+<td align="center" width="33%"><a href="https://github.com/faw7an/island"><img src="https://raw.githubusercontent.com/faw7an/island/main/docs/images/player.png" alt="Island's player under the notch"></a></td>
+<td align="center" width="33%"><a href="https://github.com/faw7an/kcdbar"><img src="https://raw.githubusercontent.com/faw7an/kcdbar/main/docs/images/now-playing.png" alt="KCDBar controlling music on a phone"></a></td>
+<td align="center" width="33%"><a href="https://github.com/faw7an/vitals"><img src="https://raw.githubusercontent.com/faw7an/vitals/main/docs/images/panel.jpg" alt="The Vitals panel"></a></td>
+</tr>
+<tr>
+<td valign="top"><b><a href="https://github.com/faw7an/island">Island</a></b><br>A Dynamic Island for the notch: see and control your music.<br><i>macOS 26+, MacBook with a notch</i></td>
+<td valign="top"><b><a href="https://github.com/faw7an/kcdbar">KCDBar</a></b><br>Your phone in the menu bar, over KDE Connect.<br><i>macOS 14+, also needs <a href="https://github.com/bethropolis/kcd">kcd</a></i></td>
+<td valign="top"><b><a href="https://github.com/faw7an/vitals">Vitals</a></b><br>Battery temperature, CPU, memory and storage in the Dock.<br><i>macOS 26+</i></td>
+</tr>
+</table>
 
-```sh
-brew install --cask faw7an/kcdbar/kcdbar
-brew upgrade --cask kcdbar
-```
-
-## Available casks
+## Install an app
 
 <!-- CASK_TABLE_START -->
 | Cask | Description | Platform | Install |
@@ -22,45 +25,46 @@ brew upgrade --cask kcdbar
 | [`vitals`](https://github.com/faw7an/vitals) | Dock panel showing battery temperature, CPU, memory and storage history | macOS (Apple Silicon) | `brew install --cask faw7an/tap/vitals` |
 <!-- CASK_TABLE_END -->
 
-Each successful push to `main` in
-[`faw7an/kcdbar`](https://github.com/faw7an/kcdbar) publishes a versioned DMG
-for Apple Silicon and Intel and updates the checksum-pinned cask.
+Homebrew may ask you to trust the cask first. Using the full name, as above,
+trusts only that app, not the whole tap. Homebrew does not open apps after
+installing them, so start it from Applications.
 
-## Gatekeeper behavior
-
-**These casks bypass Gatekeeper.** KCDBar, Vitals and Island are not notarized
-by Apple. After each install or upgrade, the cask recursively removes the
-`com.apple.quarantine` attribute from its own app only, so macOS skips the
-first-launch safety check for that app. It does not change Gatekeeper settings
-or other apps. Only install an app if you trust this source.
-
-To build KCDBar from source instead of installing the cask:
+## Update or remove
 
 ```sh
-git clone https://github.com/faw7an/kcdbar.git
-cd kcdbar
-swift test -c release
-./scripts/build-app.sh /tmp/KCDBar.app
-codesign --verify --deep --strict /tmp/KCDBar.app
+brew update && brew upgrade --cask island   # or kcdbar, vitals
+brew uninstall --cask island
 ```
 
-KCDBar requires macOS 14 or newer and supports Apple Silicon and Intel. Install
-the `kcd` daemon separately; KCDBar is its menu bar client and does not bundle
-the daemon.
+## These casks bypass Gatekeeper
 
-## Reuse the release updater
+The apps are not notarized by Apple, because that needs a paid developer
+account. After each install or upgrade, the cask removes the
+`com.apple.quarantine` attribute from **its own app only**, so macOS skips the
+first-launch safety check for that app. It does not change your Gatekeeper
+settings or any other app.
 
-Add a cask at `Casks/<name>.rb` with a version and a Homebrew URL/SHA stanza for
-each artifact architecture. In the app repository's release workflow, call the
-shared workflow and pass the artifacts produced by that run:
+Each download is pinned to a SHA-256 checksum, so Homebrew refuses a file that
+has changed since it was published. That does not prove an app is safe:
+**install only what you trust.** Every app is open source, and its README
+explains how to build it yourself instead.
+
+## For maintainers
+
+<details>
+<summary>Add an app, or update a cask from a release workflow</summary>
+
+Add `Casks/<name>.rb` with a version, and a URL and SHA-256 for each
+architecture (`on_arm`, `on_intel`). Then call the shared workflow from the
+app's release workflow:
 
 ```yaml
 jobs:
   publish-homebrew:
     needs: [build]
-    uses: faw7an/homebrew-kcdbar/.github/workflows/update-cask.yml@main
+    uses: faw7an/homebrew-tap/.github/workflows/update-cask.yml@main
     with:
-      tap_repository: faw7an/homebrew-kcdbar
+      tap_repository: faw7an/homebrew-tap
       cask: my-app
       version: 1.2.3
       source_repository: faw7an/my-app
@@ -70,7 +74,12 @@ jobs:
       tap_token: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}
 ```
 
-The token needs Contents read/write access to the target tap. `asset_map` keys
-must match the cask's Homebrew architecture stanzas, such as `on_arm` and
-`on_intel`. For another tap, pass its `owner/repository` in
-`tap_repository`; each cask's release workflow can use this same updater.
+It publishes the files as a release here, writes their checksums into the cask,
+and refreshes the table above. The keys in `asset_map` must match the cask's
+architecture blocks. The token needs Contents read and write access to this
+repository; without a token, the update is skipped.
+
+The cask table is generated from `Casks/` by `scripts/generate_cask_table.py`,
+so do not edit it by hand.
+
+</details>

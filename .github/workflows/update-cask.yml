@@ -57,7 +57,7 @@ jobs:
         if: env.TAP_ENABLED == 'true'
         uses: actions/checkout@v4
         with:
-          repository: faw7an/homebrew-kcdbar
+          repository: faw7an/homebrew-tap
           ref: main
           path: updater
 
