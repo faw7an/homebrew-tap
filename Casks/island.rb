@@ -31,6 +31,10 @@ cask "island" do
   ]
 
   caveats <<~EOS
+    Homebrew does not start Island. Open it with:
+      open /Applications/Island.app
+    It has no Dock icon or window: play a song and look at the notch.
+
     THIS CASK BYPASSES GATEKEEPER for Island.app.
 
     Island is not notarized by Apple (no paid Apple Developer account), so
